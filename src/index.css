@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0b192c;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0b192c;
+    margin: 0;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* ============================================================
+   INTERACTIONS 100 % CSS PUR POUR L'APERÇU DU PORTFOLIO
+   ============================================================ */
+
+/* 1. Filtrage des 6 piliers uniquement via boutons radio CSS */
+.pf-filter-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#pf-filter-tous:checked ~ .pf-filter-bar label[for='pf-filter-tous'],
+#pf-filter-reseau:checked ~ .pf-filter-bar label[for='pf-filter-reseau'],
+#pf-filter-identite:checked ~ .pf-filter-bar label[for='pf-filter-identite'],
+#pf-filter-defense:checked ~ .pf-filter-bar label[for='pf-filter-defense'] {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+#pf-filter-reseau:checked ~ .pf-piliers-grid .pf-pilier-card:not([data-category='reseau']),
+#pf-filter-identite:checked ~ .pf-piliers-grid .pf-pilier-card:not([data-category='identite']),
+#pf-filter-defense:checked ~ .pf-piliers-grid .pf-pilier-card:not([data-category='defense']) {
+  display: none;
+}
+
+/* 2. Tiroirs natifs <details> des modules Cisco NetAcad */
+.pf-module-details summary {
+  list-style: none;
+}
+.pf-module-details summary::-webkit-details-marker {
+  display: none;
+}
+.pf-module-details summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: #1d4ed8;
+}
+.pf-module-details[open] summary::after {
+  content: '−';
+}
+
+/* 3. Check-list interactive à compteur CSS pur (zéro JS) */
+.pf-checklist-list {
+  counter-reset: pf-pratiques;
+}
+
+.pf-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pf-check-input:checked {
+  counter-increment: pf-pratiques;
+}
+
+.pf-check-input:focus-visible + .pf-check-box {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.pf-check-input:checked + .pf-check-box {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.pf-check-input:checked + .pf-check-box::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg) translateY(-1px);
+}
+
+.pf-check-state::after {
+  content: 'À faire';
+}
+
+.pf-check-input:checked ~ .pf-check-copy {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.pf-check-input:checked ~ .pf-check-state {
+  color: #1d4ed8;
+}
+
+.pf-check-input:checked ~ .pf-check-state::after {
+  content: 'Appliqué';
+}
+
+.pf-check-item:has(.pf-check-input:checked) {
+  background-color: #eff6ff;
+}
+
+.pf-summary-counter::after {
+  content: counter(pf-pratiques) ' / 5';
+}
+
+.pf-summary-complete {
+  display: none;
+}
+
+.pf-checklist-list:not(:has(.pf-check-input:not(:checked))) .pf-summary-complete {
+  display: block;
+}

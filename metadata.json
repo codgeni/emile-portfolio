@@ -1,0 +1,6 @@
+{
+  "name": "Emile Yves Junior — Portfolio Cybersécurité",
+  "description": "Portfolio cybersécurité d'Emile Yves Junior présentant le parcours Introduction à la cybersécurité Cisco NetAcad, les piliers de protection et les bonnes pratiques au quotidien.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
